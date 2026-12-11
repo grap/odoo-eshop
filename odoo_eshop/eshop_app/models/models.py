@@ -148,7 +148,7 @@ _ODOO_MODELS = {
 
 
 # Private Model
-class _OdooModel(object):
+class _OdooModel:
     def __init__(self, model_name, data, fields):
         self.id = data["id"]
         self._name = model_name

@@ -22,7 +22,7 @@ def init_odoo(host, port, login, password, database):
                     break
 
         if database not in db_list:
-            raise Exception(("Database %s not found. (fuzzy search failed)" % database))
+            raise Exception("Database %s not found. (fuzzy search failed)" % database)
     except odoorpc.error.RPCError:
         pass
 

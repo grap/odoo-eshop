@@ -3,7 +3,7 @@ from flask import flash, jsonify, render_template, request
 from ..application import app
 from ..models.models import execute_odoo_command, get_odoo_object
 from ..models.res_partner import get_current_partner_id
-from ..models.sale_order import set_quantity, get_current_sale_order
+from ..models.sale_order import get_current_sale_order, set_quantity
 from ..tools.auth import requires_auth
 from ..tools.web import redirect_url_for
 

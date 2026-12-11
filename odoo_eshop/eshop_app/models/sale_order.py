@@ -2,8 +2,8 @@ from flask_babel import gettext as _
 
 from ..models.models import (
     execute_odoo_command,
-    get_odoo_uncached_object,
     get_odoo_object,
+    get_odoo_uncached_object,
 )
 from .res_company import get_current_company
 from .res_partner import get_current_partner_id
