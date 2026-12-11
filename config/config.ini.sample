@@ -23,7 +23,7 @@ locale = fr
 font_path = ./static/ttf/Ubuntu-B.ttf,./static/ttf/Ubuntu-L.ttf
 
 [cache]
-cache_type = redis
+cache_type = RedisCache
 cache_default_timeout = 86400
 cache_key_prefix = odoo_test_eshop
 invalidation_key = INVALIDATION_KEY
