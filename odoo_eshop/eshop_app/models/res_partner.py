@@ -75,7 +75,7 @@ def check_phone(txt_phone):
     error_message = False
     if re.search("[a-zA-Z]+", txt_phone):
         error_message = _(
-            "'%(phone)s' is not a valid phone number." "It contains caracters.",
+            "'%(phone)s' is not a valid phone number. It contains caracters.",
             phone=txt_phone,
         )
         return txt_phone, error_message
@@ -87,5 +87,5 @@ def check_phone(txt_phone):
         )
     except phonenumbers.phonenumberutil.NumberParseException:
         error_message = _("'%(phone)s' is not a valid phone number.", phone=txt_phone)
-    finally:
-        return txt_phone, error_message
+
+    return txt_phone, error_message

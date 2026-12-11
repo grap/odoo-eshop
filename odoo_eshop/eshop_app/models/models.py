@@ -75,7 +75,6 @@ _ODOO_MODELS = {
     },
     "account.move": {
         "proxy": odoo.env["account.move"],
-        "prefetch": True,
     },
     "eshop.category": {
         "proxy": odoo.env["eshop.category"],
@@ -140,9 +139,6 @@ _ODOO_MODELS = {
     },
     "sale.recovery.place": {
         "proxy": odoo.env["sale.recovery.place"],
-    },
-    "account.move": {
-        "proxy": odoo.env["account.move"],
     },
 }
 

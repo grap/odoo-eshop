@@ -58,7 +58,7 @@ def shopping_cart_quantity_update():
         return jsonify(result=res)
     # Fallback if ever
     flash(res["message"], res["state"])
-    return redirect(url_for("shopping_cart"))
+    return redirect_url_for("shopping_cart")
 
 
 @app.route("/shopping_cart_delete")
