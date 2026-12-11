@@ -9,6 +9,11 @@ repos:
       - id: end-of-file-fixer
         exclude: exclude
       - id: debug-statements
+      - id: check-case-conflict
+      - id: check-docstring-first
+      - id: check-executables-have-shebangs
+      - id: check-merge-conflict
+      - id: check-symlinks
       - id: mixed-line-ending
       - id: name-tests-test
       - id: check-yaml
@@ -16,14 +21,7 @@ repos:
       - id: check-toml
       - id: check-added-large-files
         args: ['--maxkb=2048']
-      - id: check-docstring-first
-      - id: check-merge-conflict
-      - id: check-symlinks
-  - repo: https://github.com/psf/black
-    rev: 23.7.0
+  - repo: https://github.com/jackdewinter/pymarkdown
+    rev: v0.9.32
     hooks:
-      - id: black
-  - repo: https://github.com/PyCQA/flake8
-    rev: 6.1.0
-    hooks:
-      - id: flake8
+      - id: pymarkdown
