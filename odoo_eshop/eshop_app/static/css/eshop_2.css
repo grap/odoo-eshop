@@ -173,9 +173,11 @@ body {
     background-color: var(--secondary-color);
     color: var(--main-color);
     border-bottom: none;
-    padding: 1rem;
+    padding: 0.5em;
     border-top-left-radius: var(--card-radius);
     border-top-right-radius: var(--card-radius);
+    overflow: hidden;
+    height: 3.0em;
 }
 
 .card-header .orders-name {
@@ -573,9 +575,6 @@ input.form-control.pe-5 {
 /* ======== PAIEMENT ======== */
 .card .fs-4 {
     font-size: 1.4rem !important;
-}
-.card h5 {
-    font-size: 1.1rem;
 }
 
 .confirmation-container {
