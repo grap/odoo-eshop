@@ -38,14 +38,14 @@ installed ``sale_eshop`` available here : https://github.com/grap/grap-odoo-busi
 
 ### Dependencies
 
-```
+```shell
 sudo apt install python3.12 python3.12-dev python3.12-venv letsencrypt nginx
 mkdir /var/www/letsencrypt
 ```
 
 ### Eshop Folder
 
-```
+```shell
 git clone https://github.com/grap/odoo-eshop -b 16.0
 cd odoo-eshop && ./install.sh
 ```
@@ -64,7 +64,9 @@ in the config.ini file of the eshop, set the :
 
 ### Launch eshop
 
-``./env/bin/python -m odoo_eshop``
+```shell
+./env/bin/python -m odoo_eshop
+```
 
 ## Installation on server
 
@@ -180,12 +182,16 @@ WantedBy=multi-user.target
 
 ### Launch
 
-``sudo systemctl status yourEshopName.service``
+```shell
+sudo systemctl status yourEshopName.service
+```
 
 
 ### Journal
 
-``sudo journalctl -fu yourEshopName.service``
+```shell
+sudo journalctl -fu yourEshopName.service
+```
 
 
 ## Credits
