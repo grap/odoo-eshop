@@ -217,12 +217,8 @@ def _load_from_odoo(model_name, domain=False):
                     file_object.write(base64.b64decode(image_data))
                     file_object.close()
                 else:
-                    # TODO copy
                     default_file_path = (
-                        "./odoo_eshop/eshop_app/static/"
-                        "images/{}_without_image.png".format(
-                            model_name.replace(".", "_")
-                        )
+                        "./odoo_eshop/eshop_app/static/images/placeholder.png"
                     )
                     shutil.copy(default_file_path, file_path)
                     pass
