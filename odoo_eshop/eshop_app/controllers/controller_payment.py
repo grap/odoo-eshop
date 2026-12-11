@@ -137,7 +137,7 @@ def payment_validation_online_status(sale_id, transaction_id):
 
         # Handle creation of Invoice
         if sale_order.invoice_status != "invoiced":
-            invoice_id = execute_odoo_command(
+            execute_odoo_command(
                 "sale.order",
                 "eshop_invoice_online_payment",
                 sale_order.id,

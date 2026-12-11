@@ -206,10 +206,10 @@ def surcharge_to_string(value):
         return ""
     elif value > 0:
         # Display a Surcharge
-        return "(+%s%%)" % float_to_string(value)
+        return f"(+{float_to_string(value)}%)"
     else:
         # Display a discount
-        return "(-%s%%)" % float_to_string(value)
+        return f"(-{float_to_string(value)}%)"
 
 
 @app.template_filter("function_to_eval")

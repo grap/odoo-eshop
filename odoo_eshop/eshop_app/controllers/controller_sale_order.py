@@ -95,7 +95,6 @@ def shopping_cart_delete_line(line_id):
 # ############################################################################
 @app.route("/recovery_moment_place_public")
 def recovery_moment_place_public():
-    company = get_current_company()
     partner_id = get_current_partner_id()
     #  Get Recovery moment with no limitation
     #       + the ones with limitation where the partner is
@@ -170,7 +169,6 @@ def select_recovery_moment(recovery_moment_id):
         get_current_partner_id(),
         recovery_moment_id,
     )
-    recovery_name = get_current_sale_order().recovery_name
 
     # Full recovery moment
     if res_recovery_moment == "recovery_moment_complete":

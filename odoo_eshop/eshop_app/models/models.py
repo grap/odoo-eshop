@@ -205,9 +205,9 @@ def _load_from_odoo(model_name, domain=False):
                 myObj.id,
                 myObj.image_write_date_hash,
             )
-            file_path = "./odoo_eshop/eshop_app/static/%s" % (local_path)
+            file_path = f"./odoo_eshop/eshop_app/static/{local_path}"
 
-            setattr(myObj, "%s_local_path" % image_field, local_path)
+            setattr(myObj, f"{image_field}_local_path", local_path)
 
             if os.path.isfile(file_path):
                 continue
@@ -224,7 +224,9 @@ def _load_from_odoo(model_name, domain=False):
                     # TODO copy
                     default_file_path = (
                         "./odoo_eshop/eshop_app/static/"
-                        "images/%s_without_image.png" % (model_name.replace(".", "_"))
+                        "images/{}_without_image.png".format(
+                            model_name.replace(".", "_")
+                        )
                     )
                     shutil.copy(default_file_path, file_path)
                     pass
