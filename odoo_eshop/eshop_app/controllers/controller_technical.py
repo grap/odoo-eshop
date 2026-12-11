@@ -216,10 +216,12 @@ def surcharge_to_string(value):
 def function_to_eval(arg):
     return arg
 
-# todo : pattern should be dependant of odoo params ? 
+
+# todo : pattern should be dependant of odoo params ?
 @app.template_filter("str_to_datetime")
 def str_to_datetime(arg):
     return datetime.strptime(arg, "%Y-%m-%d %H:%M:%S")
+
 
 @app.template_filter("to_day")
 def to_day(arg):
@@ -262,12 +264,12 @@ def tax_description_per_line(line):
 
 @app.template_filter("html_fix_image_url")
 def html_fix_image_url(html):
-    if '127.0.0.1' or 'localhost' in conf.get("odoo", "host"):
+    if "127.0.0.1" or "localhost" in conf.get("odoo", "host"):
         odoo_base_url = str(
             "http://" + conf.get("odoo", "host") + ":" + conf.get("odoo", "port")
         )
     else:
-        odoo_base_url = str(conf.get("flask", "url"))    
+        odoo_base_url = str(conf.get("flask", "url"))
     return html.replace('src="/web/image/', f'src="{odoo_base_url}/web/image/')
 
 

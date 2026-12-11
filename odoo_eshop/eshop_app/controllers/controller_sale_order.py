@@ -101,16 +101,17 @@ def recovery_moment_place_public():
     #       + the ones with limitation where the partner is
     #
     # Search method (instead of browse_by_search) avoid to browse
-    # every fields that needs more user access or can be linked 
+    # every fields that needs more user access or can be linked
     # to other module and complexity
     # Side effect : load object on view and add inherit models with eshop_mixin
     recovery_moments = execute_odoo_command(
         "sale.recovery.moment",
         "search",
-        ['&',
-            '|',
-                ("limited_partners_ids", "in", partner_id),
-                ("is_limited", "=", False),
+        [
+            "&",
+            "|",
+            ("limited_partners_ids", "in", partner_id),
+            ("is_limited", "=", False),
             ("state", "=", "pending_sale"),
         ],
         order="min_recovery_date",
@@ -129,16 +130,17 @@ def recovery_moment_place():
     #       + the ones with limitation where the partner is
     #
     # Search method (instead of browse_by_search) avoid to browse
-    # every fields that needs more user access or can be linked 
+    # every fields that needs more user access or can be linked
     # to other module and complexity
     # Side effect : load object on view and add inherit models with eshop_mixin
     recovery_moments = execute_odoo_command(
         "sale.recovery.moment",
         "search",
-        ['&',
-            '|',
-                ("limited_partners_ids", "in", partner_id),
-                ("is_limited", "=", False),
+        [
+            "&",
+            "|",
+            ("limited_partners_ids", "in", partner_id),
+            ("is_limited", "=", False),
             ("state", "=", "pending_sale"),
         ],
         order="min_recovery_date",
@@ -146,9 +148,7 @@ def recovery_moment_place():
     sale_order = get_current_sale_order()
     if sale_order is not False:
         minimum = company.eshop_minimum_price or 0
-        if (
-            minimum > sale_order.amount_total
-        ):
+        if minimum > sale_order.amount_total:
             flash(
                 _("You have not reached the ceiling : ")
                 + currency(company.eshop_minimum_price),

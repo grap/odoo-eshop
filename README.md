@@ -18,7 +18,7 @@ a light eShop.
   - Using Customer Wallet : https://github.com/coopiteasy/addons/tree/16.0/customer_wallet
   - Paying online with Mollie : https://github.com/mollie/mollie-odoo/tree/16.0/payment_mollie_official
 
-- Handle account (not a res user in Odoo database) 
+- Handle account (not a res user in Odoo database)
 - Two views to order :
     - kanban view, group by "eshop categories", that can be public without account
     - quick list view, that is searchable
@@ -70,11 +70,11 @@ in the config.ini file of the eshop, set the :
 
 ## Installation on server
 
-## TODO 
+## TODO
 How to install on server : eshop user, pip install, Systemctl file, daemon
 
 Same as for development at start.
-One Eshop Folder per company having an eshop. 
+One Eshop Folder per company having an eshop.
 
 ## Odoo config
 
@@ -178,7 +178,7 @@ ExecStart=/path/to/odoo_eshop.systemctl.sh
 
 [Install]
 WantedBy=multi-user.target
-```  
+```
 
 ### Launch
 

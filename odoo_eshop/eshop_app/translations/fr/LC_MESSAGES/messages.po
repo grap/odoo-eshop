@@ -1305,4 +1305,3 @@ msgstr ""
 
 #~ msgid "Add"
 #~ msgstr "Ajouter"
-

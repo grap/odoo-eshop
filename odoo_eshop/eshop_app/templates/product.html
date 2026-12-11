@@ -93,13 +93,13 @@
 
                         <input readonly type="text" name="quantity" id="quantityInput" value="{{ product_qty or product.eshop_minimum_qty or 1 }}" />
                         <span class="product_uom_description">{{ uom.eshop_description }}</span>
-                        
+
                         <button type="button" onclick="adjustQty(+1, {{ product.id }})">+</button>
-                        
+
                     </div>
                 </div>
 
-                
+
             </div>
         </div>
 
@@ -118,7 +118,7 @@
             {% endif %}
         </form>
 
-        
+
 
         {% endif %}
 

@@ -27,7 +27,7 @@ def catalog_tree(category_id):
         "product.product",
         "search",
         [
-            ("eshop_state", "=", "available"), 
+            ("eshop_state", "=", "available"),
             ("eshop_category_id", "=", category_id),
         ],
         order="name",
@@ -79,7 +79,7 @@ def catalog_inline_quantity_update():
 # ############################################################################
 # Product Routes
 # ############################################################################
-@app.route("/product/<int:product_id>", methods=['GET', 'POST']) 
+@app.route("/product/<int:product_id>", methods=["GET", "POST"])
 def product(product_id):
     # Get Product
     product = get_odoo_object("product.product", product_id)
@@ -87,14 +87,11 @@ def product(product_id):
     sale_order = get_current_sale_order()
     if sale_order:
         line = execute_odoo_command(
-            'sale.order.line',
-            'browse_by_search',
-            [
-                ('order_id', '=', sale_order.id),
-                ('product_id', '=', product_id)
-            ],
+            "sale.order.line",
+            "browse_by_search",
+            [("order_id", "=", sale_order.id), ("product_id", "=", product_id)],
         )
-        product_qty = line[0]['product_uom_qty'] if line else 0
+        product_qty = line[0]["product_uom_qty"] if line else 0
     else:
         product_qty = product.eshop_minimum_qty or 1
 
@@ -106,11 +103,15 @@ def product(product_id):
         parent = get_odoo_object("eshop.category", parent.parent_id)
 
     return render_template(
-        "product.html", product_id=product_id, product_qty=product_qty, parent_categories=parent_categories
+        "product.html",
+        product_id=product_id,
+        product_qty=product_qty,
+        parent_categories=parent_categories,
     )
 
+
 # Call by JS AJAX adjustQty
-@app.route("/product_adjust_qty", methods=['POST']) 
+@app.route("/product_adjust_qty", methods=["POST"])
 def product_adjust_qty():
     res = set_quantity(
         int(request.form["product_id"]), request.form["new_quantity"], True, "set"
@@ -128,7 +129,7 @@ def product_adjust_qty():
 def product_add_new(product_id):
     product = get_odoo_object("product.product", product_id)
     qty = str(product.eshop_minimum_qty or 1)
-    # todo : deprecated code that handle qty as string ? 
+    # todo : deprecated code that handle qty as string ?
     res = set_quantity(int(product_id), qty, True, "add")
     flash(res["message"], res["state"])
     return redirect_url_for("product", product_id=product_id)

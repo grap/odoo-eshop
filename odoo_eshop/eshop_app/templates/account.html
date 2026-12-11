@@ -43,7 +43,7 @@
             <div class="col-md-6 form-floating">
                 <input type="tel" class="form-control" id="account_phone" name="phone" value="{{ partner.phone|empty_if_null }}">
                 <label for="account_phone">{{ _('Other Phone') }}</label>
-            </div>      
+            </div>
             <div class="col-md-6 form-floating">
                 <select name="country_id" id="country" class="form-control account_data" required>
                     <!-- Default value -->
@@ -81,16 +81,16 @@
         </div>
         <div class="col-md-6">
             <div class="form-floating position-relative">
-                <input 
-                    type="password" 
-                    class="form-control account_data" 
-                    id="password_1" 
-                    name="password_1" 
-                    value="{{ request.form['password_1']}}" 
+                <input
+                    type="password"
+                    class="form-control account_data"
+                    id="password_1"
+                    name="password_1"
+                    value="{{ request.form['password_1']}}"
                     required
-                    autocomplete="new-password" 
+                    autocomplete="new-password"
                     minlength="6"
-                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}" 
+                    pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}"
                     >
                 <label for="password_1" class="required">{{ _('Password') }}</label>
                 <span class="position-absolute top-50 end-0 translate-middle-y pe-3" onclick="togglePassword()" style="cursor:pointer;">

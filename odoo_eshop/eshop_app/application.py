@@ -14,7 +14,7 @@ app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(
     minutes=int(conf.get("auth", "session_minute"))
 )
 
-# Handle Redis 
+# Handle Redis
 app.config["CACHE_TYPE"] = conf.get("cache", "cache_type")
 app.config["CACHE_DEFAULT_TIMEOUT"] = int(conf.get("cache", "cache_default_timeout"))
 app.config["CACHE_KEY_PREFIX"] = conf.get("cache", "cache_key_prefix")

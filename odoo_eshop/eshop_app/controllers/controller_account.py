@@ -29,15 +29,15 @@ def account():
     # Load all countries
     countries_list = execute_odoo_command(
         "res.country",
-        "browse_by_search", [],
+        "browse_by_search",
+        [],
     )
     country_id = get_current_partner(force_reload=True).country_id
 
     # POST : Submit form
-    if request.method == 'POST':
-
+    if request.method == "POST":
         # ======= CHANGE PASSWORD
-        if request.form['submit_button'] == 'submit_button_password':
+        if request.form["submit_button"] == "submit_button_password":
             # Check Password
             password, error_message = check_password(request.form["password_1"])
             if error_message:
@@ -89,28 +89,30 @@ def account():
                     _("Account Datas updated successfully."),
                     "success",
                 )
-                if request.form['submit_button'] == 'update':
-                    pass # do nothing
-                elif request.form['submit_button'] == 'update_then_payment':
+                if request.form["submit_button"] == "update":
+                    pass  # do nothing
+                elif request.form["submit_button"] == "update_then_payment":
                     return redirect_url_for("payment")
 
     # Handle country in select list of account page
     actual_country = execute_odoo_command(
         "res.country",
-        "browse_by_search", [('id', '=', country_id)],
+        "browse_by_search",
+        [("id", "=", country_id)],
     )
 
     partner = get_current_partner(force_reload=True)
     # Handle case : customer needs to complete address to pay online
     address_required = request.args.getlist("address_required")
-    
+
     return render_template(
-        "account.html", 
-        partner=partner, 
-        countries_list=countries_list, 
+        "account.html",
+        partner=partner,
+        countries_list=countries_list,
         actual_country=actual_country,
-        address_required=address_required
+        address_required=address_required,
     )
+
 
 @app.route("/account_wallet")
 @requires_auth
@@ -149,18 +151,18 @@ def orders():
 @app.route("/invoices")
 @requires_auth
 def invoices():
-    partner_id = get_current_partner_id()    
+    partner_id = get_current_partner_id()
     # Search method (instead of browse_by_search) avoid to browse
-    # every fields that needs more user access or can be linked 
+    # every fields that needs more user access or can be linked
     # to other module and complexity
     # Side effect : load object on view and add inherit models with eshop_mixin
     invoices = execute_odoo_command(
         "account.move",
         "search",
         [
-            ("partner_id", '=', partner_id),
+            ("partner_id", "=", partner_id),
             ("state", "not in", ("draft", "cancel")),
-            ("invoice_user_id", '!=', False),
+            ("invoice_user_id", "!=", False),
         ],
     )
     return render_template("invoices.html", invoices=invoices)
@@ -205,7 +207,8 @@ def register():  # noqa: C901
     # Load all countries
     countries_list = execute_odoo_command(
         "res.country",
-        "browse_by_search", [],
+        "browse_by_search",
+        [],
     )
 
     if not company.eshop_register_allowed or get_current_partner():

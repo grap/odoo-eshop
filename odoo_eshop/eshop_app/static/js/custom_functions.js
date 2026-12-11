@@ -132,4 +132,3 @@ function deleteLine(product_id) {
         display_fail_message();
     });
 }
-
