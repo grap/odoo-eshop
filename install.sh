@@ -1,3 +1,4 @@
+pre-commit install
 virtualenv env --python=python3.12
 ./env/bin/pip install -r ./requirements.txt
 mkdir ./odoo_eshop/eshop_app/static/odoo_data/
