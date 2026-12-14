@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import logging
 import os
 import shutil
@@ -120,7 +121,6 @@ _ODOO_MODELS = {
     },
     "res.partner": {
         "proxy": odoo.env["res.partner"],
-        "prefetch": True,
     },
     "res.partner.bank": {
         "proxy": odoo.env["res.partner.bank"],
@@ -154,6 +154,19 @@ class _OdooModel:
             else:
                 setattr(self, key, data[key])
 
+    def _get_image_write_date_hash(self):
+        if self.image_write_date:
+            return hashlib.sha1(str(self.image_write_date).encode("utf8")).hexdigest()
+        return False
+
+    def _get_local_path(self, image_field):
+        return "odoo_data/%s__%s__%d__%s" % (
+            self._name.replace(".", "_"),
+            image_field,
+            self.id,
+            self._get_image_write_date_hash(),
+        )
+
 
 class _Memoize:
     def __init__(self, f):
@@ -183,6 +196,8 @@ def _get_odoo_object(model_name, object_id):
 
 def _load_from_odoo(model_name, domain=False):
     odooModel = _ODOO_MODELS[model_name]["proxy"]
+    default_file_path = "./odoo_eshop/eshop_app/static/images/placeholder.png"
+
     datas = execute_odoo_command_proxy(odooModel, "eshop_load_data", domain)
 
     if datas:
@@ -195,20 +210,17 @@ def _load_from_odoo(model_name, domain=False):
         myObj = _OdooModel(model_name, data, fields)
 
         for image_field in _ODOO_MODELS[model_name].get("image_fields", []):
-            local_path = "odoo_data/%s__%s__%d__%s" % (
-                model_name.replace(".", "_"),
-                image_field,
-                myObj.id,
-                myObj.image_write_date_hash,
-            )
+            local_path = myObj._get_local_path(image_field)
             file_path = f"./odoo_eshop/eshop_app/static/{local_path}"
 
-            setattr(myObj, f"{image_field}_local_path", local_path)
-
             if os.path.isfile(file_path):
+                # The file exists in cache, nothing to do
                 continue
+            elif not myObj.image_write_date:
+                # there is no image, propose the default one
+                shutil.copy(default_file_path, file_path)
             else:
-                # Load Data if exist
+                # Load image in Odoo
                 image_data = execute_odoo_command_proxy(
                     odooModel, "read", myObj.id, [image_field]
                 )[0][image_field]
@@ -217,9 +229,7 @@ def _load_from_odoo(model_name, domain=False):
                     file_object.write(base64.b64decode(image_data))
                     file_object.close()
                 else:
-                    default_file_path = (
-                        "./odoo_eshop/eshop_app/static/images/placeholder.png"
-                    )
+                    # This case will occure if data is not well synchronized
                     shutil.copy(default_file_path, file_path)
         result.append(myObj)
     return result

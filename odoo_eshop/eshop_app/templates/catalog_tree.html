@@ -28,7 +28,7 @@
         {% if category.available_product_qty != 0 or category.child_qty != 0  %}
             <div class="card col-sm-12 col-md-6 col-lg-4 col-xl-3">
                 <h5 class="card-header">{{ category.name }}</h5>
-                <img src="{{ url_for('static', filename=category.image_512_local_path) }}" class="card-img-top" alt="..."/>
+                <img src="{{ url_for('static', filename=category._get_local_path('image_512')) }}" class="card-img-top"/>
                 <div class="card-body">
                     <a class="card-text stretched-link" href="{{ url_for('catalog_tree', category_id=category.id)}}">
                         {% if category.type == 'normal' %}
@@ -54,7 +54,7 @@
 
         <div class="card col-sm-12 col-md-6 col-lg-4 col-xl-3">
             <h5 class="card-header">{{ product.name }}</h5>
-            <img src="{{ url_for('static', filename=product.image_512_local_path) }}" class="card-img-top" alt="..."/>
+            <img src="{{ url_for('static', filename=product._get_local_path('image_512')) }}" class="card-img-top"/>
             <div class="card-body">
                 <a class="card-text stretched-link" href="{{ url_for('product', product_id=product.id)}}">
                 <p>

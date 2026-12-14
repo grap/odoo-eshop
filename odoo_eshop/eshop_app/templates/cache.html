@@ -50,7 +50,10 @@ function hide(model_name) {
                 <tr>
                     {% for column in structure %}
                     <td>
+                        {% if row_data[column] %}
                         {{row_data[column]}}
+                        {% endif %}
+
                     </td>
                     {% endfor %}
                 </tr>

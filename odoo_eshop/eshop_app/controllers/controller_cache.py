@@ -19,6 +19,8 @@ def page_cache():
         _args = key[len(conf.get("cache", "cache_key_prefix")) :]
 
         obj = cache.get(_args)
+        if not obj:
+            continue
         model_name = obj._name
         if model_name not in all_data:
             all_data[model_name] = {}
