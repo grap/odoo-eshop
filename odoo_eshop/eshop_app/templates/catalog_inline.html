@@ -81,7 +81,7 @@
                     <td>
                         {% for tax_id in item['tax_ids'] %}
                             {% set tax = get_object('account.tax', tax_id) %}
-                            {{ tax.description }}
+                            {{ tax.description or tax.name }}
                         {% endfor %}
                     </td>
                 {% endif %}

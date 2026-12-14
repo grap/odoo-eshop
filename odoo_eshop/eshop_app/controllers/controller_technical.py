@@ -217,7 +217,6 @@ def function_to_eval(arg):
     return arg
 
 
-# todo : pattern should be dependant of odoo params ?
 @app.template_filter("str_to_datetime")
 def str_to_datetime(arg):
     return datetime.strptime(arg, "%Y-%m-%d %H:%M:%S")
@@ -259,7 +258,7 @@ def empty_if_null(value):
 @app.template_filter("tax_description_per_line")
 def tax_description_per_line(line):
     taxes = [get_odoo_object("account.tax", x) for x in line.tax_ids]
-    return ", ".join([x.description for x in taxes])
+    return ", ".join([x.description or x.name for x in taxes])
 
 
 @app.template_filter("html_fix_image_url")

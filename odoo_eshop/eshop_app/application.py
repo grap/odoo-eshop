@@ -29,7 +29,7 @@ app.config["CACHE_KEY_PREFIX"] = conf.get("cache", "cache_key_prefix")
 cache = Cache(app)
 
 # Clear Cache and reprefetch data (For test purpose)
-# cache.clear()
+cache.clear()
 
 from .models.models import prefetch_all  # noqa: E402
 

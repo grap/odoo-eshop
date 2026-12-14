@@ -12,13 +12,14 @@ from .tools import currency
 
 # Tools Function
 def sanitize_qty(quantity, allow_null):
-    try:
-        quantity = float(quantity.replace(",", ".").strip())
-    except ValueError:
-        return {
-            "state": "danger",
-            "message": _("'%(qty)s' is not a valid quantity.", qty=quantity),
-        }
+    if type(quantity) is str:
+        try:
+            quantity = float(quantity.replace(",", ".").strip())
+        except ValueError:
+            return {
+                "state": "danger",
+                "message": _("'%(qty)s' is not a valid quantity.", qty=quantity),
+            }
     if not allow_null and quantity == 0:
         return {"state": "danger", "message": _("You can not set a null Quantity.")}
     return {

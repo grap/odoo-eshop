@@ -97,8 +97,9 @@
 
             <!-- RIGHT BLOCK -->
             <ul class="navbar-nav flex-row align-items-center gap-2 mb-0 ms-auto">
-                <!-- Shopping Cart -->
                 {% if partner %}
+                    <!-- Customer Wallet -->
+                    {% if company.eshop_wallet_enabled %}
                 <li class="nav-item d-none d-sm-block">
                     <a class="nav-link" onclick="GoToThePage(this)" page_url="{{ url_for('account_wallet') }}">
                         <i class="bi bi-wallet2"></i>
@@ -106,6 +107,8 @@
                         <span id="nav_wallet_balance">{{ current_partner().customer_wallet_balance|to_currency }}</span>
                     </a>
                 </li>
+                    {% endif %}
+                <!-- Shopping Cart -->
                 <li class="nav-item">
                     {% if not sale_order %}
                         <i class="bi bi-basket2"></i>
