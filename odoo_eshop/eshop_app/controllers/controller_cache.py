@@ -1,17 +1,16 @@
 from flask import render_template
 
 from ..application import app, cache, conf, redis_client
+from ..tools.auth import requires_admin_auth
 
 
 # ############################################################################
 # Account Route
 # ############################################################################
-@app.route("/cache", methods=["GET", "POST"])
+@app.route("/cache.html", methods=["GET", "POST"])
+@requires_admin_auth
 def page_cache():
     all_keys = [key for key in redis_client.scan_iter()]
-    # redis_cache = redis.Redis("localhost", 6379,     decode_responses=False)
-    # for key in redis_cache.scan_iter(charset='unicode_escape'):
-    #     print(key)
     all_data = {}
     all_structure = {}
     for bkey in all_keys:
