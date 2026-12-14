@@ -221,6 +221,5 @@ def _load_from_odoo(model_name, domain=False):
                         "./odoo_eshop/eshop_app/static/images/placeholder.png"
                     )
                     shutil.copy(default_file_path, file_path)
-                    pass
         result.append(myObj)
     return result
