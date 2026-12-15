@@ -47,7 +47,6 @@
     {% set prev_product = get_object('product.product', prev_product_id) %}
 {% endif %}
 
-
 <div class="row gy-3 product-detail-wrapper">
     <div class="col-xs-12 col-sm-4">
         <div class="product-image shadow rounded p-3 bg-white position-relative">
@@ -70,6 +69,13 @@
         <div class="product-name-price">
             <span>
                 <h1 class="product-name">{{ product.name }}</h1>
+                    {% if product.eshop_warning_text %}
+                        <div class="mt-4 container alert alert-warning alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-circle"></i>
+                        {{product.eshop_warning_text}}
+                        </div>
+                    {% endif %}
+
                 <span class="product-pricing md-4">
                     {% if company.eshop_vat_included %}
                     <h4>{{ product.list_price|to_currency }} {{_('VAT. Incl.')}} / {{ uom.eshop_description }}</h4>
@@ -117,8 +123,6 @@
                 </span>
             {% endif %}
         </form>
-
-
 
         {% endif %}
 

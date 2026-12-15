@@ -545,6 +545,10 @@ label.required::after {
     padding-bottom: 3em;
 }
 
+.catalog-warning-text {
+    margin: 0px; padding: 5px
+}
+
 /* ======== ACCOUNT ======== */
 
 .account{
@@ -625,4 +629,9 @@ input.form-control.pe-5 {
             width: 800px;
         }
     }
+}
+
+.html_tooltip {
+  position: relative;
+  z-index: 10;
 }

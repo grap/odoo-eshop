@@ -59,7 +59,16 @@
                     <a onclick="GoToThePage(this)" href="#" page_url="{{ url_for('product', product_id=product.id)}}">
                         {% if not company.eshop_vat_included and product.default_code %}{{ product.default_code }} - {% endif %}{{ product.name }}
                     </a>
-                    <span class="cart-unit-price"><br/>{{ _('Unit price:') }}
+                    {% if product.eshop_warning_text %}
+                        <div class="container alert alert-warning alert-dismissible fade show catalog-warning-text" role="alert">
+                        <i class="bi bi-exclamation-circle"></i>
+                        {{product.eshop_warning_text}}
+                        </div>
+                    {%else %}
+                    <br/>
+                    {% endif %}
+
+                    <span class="cart-unit-price">{{ _('Unit price:') }}
                         {% if company.eshop_vat_included %}
                                 {{ item['list_price']|to_currency }}
                         {% else %}

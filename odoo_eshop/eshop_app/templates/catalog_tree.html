@@ -53,18 +53,27 @@
         {% set uom = get_object('uom.uom', product.uom_id) %}
 
         <div class="card col-sm-12 col-md-6 col-lg-4 col-xl-3">
-            <h5 class="card-header">{{ product.name }}</h5>
+            <h5 class="card-header">
+                {{ product.name }}
+            </h5>
             <img src="{{ url_for('static', filename=product._get_local_path('image_512')) }}" class="card-img-top"/>
             <div class="card-body">
                 <a class="card-text stretched-link" href="{{ url_for('product', product_id=product.id)}}">
-                <p>
+                    <p>
                     {% if company.eshop_vat_included %}
                         {{ product.list_price|to_currency }} {{_('VAT. Incl.')}} / {{ uom.eshop_description }}
                     {% else %}
                         {{ product.list_price_vat_excl|to_currency }} {{_('VAT. Excl.')}} / {{ uom.eshop_description }}
 
                     {% endif %}
-                </p>
+                    {% if product.eshop_warning_text %}
+                        <span class="html_tooltip">
+                            <i class="bi bi-exclamation-circle" title="{{product.eshop_warning_text}}"></i>
+                        </span>
+                    {% endif %}
+
+                    </p>
+
                 </a>
         </div>
     </div>
