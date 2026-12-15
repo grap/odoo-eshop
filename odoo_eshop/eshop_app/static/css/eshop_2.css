@@ -546,7 +546,8 @@ label.required::after {
 }
 
 .catalog-warning-text {
-    margin: 0px; padding: 5px
+    margin: 0px;
+    padding: 5px;
 }
 
 /* ======== ACCOUNT ======== */
