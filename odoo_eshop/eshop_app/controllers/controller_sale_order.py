@@ -10,6 +10,7 @@ from ..models.sale_order import (
     get_current_sale_order_lines,
     set_quantity,
 )
+from ..models.sale_recovery_moment import get_activer_recovery_moments
 from ..models.tools import currency
 from ..tools.auth import requires_auth
 from ..tools.web import redirect_url_for
@@ -95,26 +96,7 @@ def shopping_cart_delete_line(line_id):
 # ############################################################################
 @app.route("/recovery_moment_place_public")
 def recovery_moment_place_public():
-    partner_id = get_current_partner_id()
-    #  Get Recovery moment with no limitation
-    #       + the ones with limitation where the partner is
-    #
-    # Search method (instead of browse_by_search) avoid to browse
-    # every fields that needs more user access or can be linked
-    # to other module and complexity
-    # Side effect : load object on view and add inherit models with eshop_mixin
-    recovery_moments = execute_odoo_command(
-        "sale.recovery.moment",
-        "search",
-        [
-            "&",
-            "|",
-            ("limited_partners_ids", "in", partner_id),
-            ("is_limited", "=", False),
-            ("state", "=", "pending_sale"),
-        ],
-        order="min_recovery_date",
-    )
+    recovery_moments = get_activer_recovery_moments()
     return render_template(
         "recovery_moment_place.html", recovery_moments=recovery_moments, public=True
     )
@@ -124,26 +106,7 @@ def recovery_moment_place_public():
 @requires_auth
 def recovery_moment_place():
     company = get_current_company()
-    partner_id = get_current_partner_id()
-    #  Get Recovery moment with no limitation
-    #       + the ones with limitation where the partner is
-    #
-    # Search method (instead of browse_by_search) avoid to browse
-    # every fields that needs more user access or can be linked
-    # to other module and complexity
-    # Side effect : load object on view and add inherit models with eshop_mixin
-    recovery_moments = execute_odoo_command(
-        "sale.recovery.moment",
-        "search",
-        [
-            "&",
-            "|",
-            ("limited_partners_ids", "in", partner_id),
-            ("is_limited", "=", False),
-            ("state", "=", "pending_sale"),
-        ],
-        order="min_recovery_date",
-    )
+    recovery_moments = get_activer_recovery_moments()
     sale_order = get_current_sale_order()
     if sale_order is not False:
         minimum = company.eshop_minimum_price or 0
