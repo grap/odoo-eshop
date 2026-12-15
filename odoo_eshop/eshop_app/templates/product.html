@@ -57,7 +57,7 @@
             <div class="product-labels position-absolute d-flex flex-wrap">
                 {% for label_id in product.label_ids %}
                     {% set label = get_object('product.label', label_id) %}
-                    <img src="{{ url_for('static', filename=label._get_local_path('image_1920')) }}"
+                    <img src="{{ url_for('static', filename=label._get_local_path('image_128')) }}"
                         class="img-thumbnail label-img" alt="{{ label.name }}" loading="lazy" data-bs-toggle="tooltip" title="{{label.name}}"/>
                 {% endfor %}
             </div>
