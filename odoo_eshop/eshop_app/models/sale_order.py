@@ -32,11 +32,13 @@ def sanitize_qty(quantity, allow_null):
 # I/O Odoo - Sale Order
 # ############################################################################
 def get_current_sale_order():
-    res = get_odoo_uncached_object("sale.order", get_current_partner_id())
-    if res:
-        return res[0]
-    else:
+    current_partner_id = get_current_partner_id()
+    if not current_partner_id:
         return False
+    res = get_odoo_uncached_object("sale.order", get_current_partner_id())
+    if not res:
+        return False
+    return res[0]
 
 
 def get_current_sale_order_lines(order):
