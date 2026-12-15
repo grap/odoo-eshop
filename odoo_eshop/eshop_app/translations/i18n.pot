@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 01:12+0100\n"
+"POT-Creation-Date: 2026-12-15 11:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -112,27 +112,27 @@ msgstr ""
 msgid "Error while confirming your payment."
 msgstr ""
 
-#: controllers/controller_sale_order.py:42
+#: controllers/controller_sale_order.py:43
 msgid "Your comment has been successfully updated."
 msgstr ""
 
-#: controllers/controller_sale_order.py:72
+#: controllers/controller_sale_order.py:73
 msgid "Your shopping cart has been successfully deleted."
 msgstr ""
 
-#: controllers/controller_sale_order.py:86
+#: controllers/controller_sale_order.py:87
 msgid "The Line has been successfully deleted."
 msgstr ""
 
-#: controllers/controller_sale_order.py:89
+#: controllers/controller_sale_order.py:90
 msgid "Your shopping cart has been deleted."
 msgstr ""
 
-#: controllers/controller_sale_order.py:152 templates/base.html:132
+#: controllers/controller_sale_order.py:115 templates/base.html:132
 msgid "You have not reached the ceiling : "
 msgstr ""
 
-#: controllers/controller_sale_order.py:175
+#: controllers/controller_sale_order.py:138
 msgid "The recovery moment is complete. Please try again."
 msgstr ""
 
@@ -375,7 +375,7 @@ msgid "Quick Purchase"
 msgstr ""
 
 #: templates/base.html:91 templates/base.html:93
-msgid "See moment for recovery"
+msgid "Recovery moments"
 msgstr ""
 
 #: templates/base.html:106

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 01:12+0100\n"
-"PO-Revision-Date: 2026-12-15 01:15+0100\n"
+"POT-Creation-Date: 2026-12-15 11:04+0100\n"
+"PO-Revision-Date: 2026-12-15 11:08+0100\n"
 "Last-Translator: \n"
 "Language-Team: fr <LL@li.org>\n"
 "Language: fr\n"
@@ -81,7 +81,7 @@ msgstr "Le processus de validation a échoué."
 
 #: controllers/controller_account.py:359
 msgid "Your email was not found."
-msgstr "Votre email n'a pas été trouvé"
+msgstr "Votre e-mail n'a pas été trouvé."
 
 #: controllers/controller_account.py:363
 msgid "Your account is already enabled."
@@ -92,7 +92,7 @@ msgid ""
 "The validation process is over.\n"
 " You can now log in to begin to purchase."
 msgstr ""
-" La validation de votre compte est terminée.\n"
+"La validation de votre compte est terminée.\n"
 " Vous pouvez désormais vous identifier pour passer commande."
 
 #: controllers/controller_account.py:378
@@ -105,7 +105,7 @@ msgstr ""
 
 #: controllers/controller_account.py:399
 msgid "'Email' Field is required"
-msgstr "Le champ 'email' est obligatoire."
+msgstr "Le champ 'email' est obligatoire"
 
 #: controllers/controller_account.py:406
 msgid "There is a problem with your account. Please contact your seller."
@@ -114,7 +114,8 @@ msgstr "Il y a un problème avec votre compte. Veuillez contacter votre vendeur.
 #: controllers/controller_account.py:412
 msgid ""
 " we sent an email to this mailbox, if this email was linked to an active account."
-msgstr "Nous vous avons envoyé un email, si l'email fourni était lié à un compte."
+msgstr ""
+" nous vous avons envoyé un e-mail, si l'e-mail fourni était lié à un compte."
 
 #: controllers/controller_payment.py:64 controllers/controller_payment.py:135
 #: controllers/controller_payment.py:175
@@ -125,29 +126,29 @@ msgstr "Erreur au moment de la confirmation de votre panier."
 msgid "Error while confirming your payment."
 msgstr "Erreur au moment de la confirmation de votre paiement."
 
-#: controllers/controller_sale_order.py:42
+#: controllers/controller_sale_order.py:43
 msgid "Your comment has been successfully updated."
 msgstr "Votre commentaire a été modifié avec succès."
 
-#: controllers/controller_sale_order.py:72
+#: controllers/controller_sale_order.py:73
 msgid "Your shopping cart has been successfully deleted."
 msgstr "Votre panier a été supprimé avec succès."
 
-#: controllers/controller_sale_order.py:86
+#: controllers/controller_sale_order.py:87
 msgid "The Line has been successfully deleted."
 msgstr "La ligne de votre panier a été supprimée avec succès."
 
-#: controllers/controller_sale_order.py:89
+#: controllers/controller_sale_order.py:90
 msgid "Your shopping cart has been deleted."
 msgstr "Votre panier a été supprimé avec succès."
 
-#: controllers/controller_sale_order.py:152 templates/base.html:132
+#: controllers/controller_sale_order.py:115 templates/base.html:132
 msgid "You have not reached the ceiling : "
 msgstr "Vous n'avez pas atteint le franco : "
 
-#: controllers/controller_sale_order.py:175
+#: controllers/controller_sale_order.py:138
 msgid "The recovery moment is complete. Please try again."
-msgstr "Le moment de récupération est complet. Veuillez réessayer."
+msgstr "Le créneau de récupération est complet. Veuillez réessayer."
 
 #: controllers/controller_technical.py:61
 #, python-format
@@ -156,7 +157,7 @@ msgid ""
 "%(date)s %(time)s."
 msgstr ""
 "Il n'est pas possible de passer commande pour le moment, vous pourrez passer "
-"commande  à partir de %(day)s %(date)s %(time)s"
+"commande à partir de %(day)s %(date)s %(time)s."
 
 #: controllers/controller_technical.py:72
 msgid ""
@@ -173,7 +174,7 @@ msgstr "Vous pouvez passer commande jusqu'à %(day)s %(date)s %(time)s."
 
 #: controllers/controller_technical.py:89
 msgid "Recovery Moment Unset"
-msgstr "Moment de récupération non défini"
+msgstr "Créneau de récupération non défini"
 
 #: controllers/controller_technical.py:228
 msgid "Monday"
@@ -261,7 +262,7 @@ msgstr "Une erreur inattendue provoque incompréhension chez ce cervidé."
 msgid "If it's not the first time, contact us to put him out of his misery."
 msgstr ""
 "Si ce n'est pas la première fois, contactez-nous afin de le sortir de ces "
-"questionnements"
+"questionnements."
 
 #: templates/503.html:13
 msgid "'Unavailable Service"
@@ -332,8 +333,7 @@ msgid ""
 "At least one number and one uppercase and lowercase letter, and at least 6 or "
 "more characters"
 msgstr ""
-"Au moins 6 caractères avec au moins 1 chiffre et une lettre CAPITALE et "
-"minuscule."
+"Au moins 6 caractères avec au moins 1 chiffre et une lettre CAPITALE et minuscule"
 
 #: templates/account.html:104
 msgid "Update password"
@@ -361,7 +361,7 @@ msgstr "Recharger en ligne"
 
 #: templates/account_wallet.html:52
 msgid "Recharge your wallet with online payment."
-msgstr "Recharger votre porte-monnaie en payant en ligne"
+msgstr "Recharger votre porte-monnaie en payant en ligne."
 
 #: templates/account_wallet.html:62
 msgid "By Bank Transfer"
@@ -402,8 +402,8 @@ msgid "Quick Purchase"
 msgstr "Achat rapide"
 
 #: templates/base.html:91 templates/base.html:93
-msgid "See moment for recovery"
-msgstr "Moments de récupération"
+msgid "Recovery moments"
+msgstr "Créneaux de récupération"
 
 #: templates/base.html:106
 msgid "Wallet"
@@ -438,7 +438,7 @@ msgstr "Votre Compte"
 
 #: templates/base.html:160
 msgid "Wallet: "
-msgstr "Porte monnaie :"
+msgstr "Porte monnaie : "
 
 #: templates/base.html:166
 msgid "Orders History"
@@ -491,7 +491,7 @@ msgstr "Cacher"
 
 #: templates/catalog_inline.html:11
 msgid "Search products..."
-msgstr "Rechercher dans les produits"
+msgstr "Rechercher dans les produits ..."
 
 #: templates/catalog_inline.html:23
 msgid "Product Name"
@@ -516,11 +516,11 @@ msgstr "Prix unitaire:"
 
 #: templates/catalog_inline.html:109
 msgid "Min: "
-msgstr "Min."
+msgstr "Min. : "
 
 #: templates/catalog_inline.html:154
 msgid "Quantity to order: "
-msgstr "Quantité"
+msgstr "Quantité : "
 
 #: templates/catalog_inline.html:165
 msgid "Unit Price"
@@ -621,7 +621,7 @@ msgid ""
 "Even if we like them with chocolate, we don't need cookie here : no data leek !"
 msgstr ""
 "Même si on les aime avec du chocolat, on n'utilise pas de cookie ici : vos "
-"données sont personnelles et le restent."
+"données sont personnelles et le restent !"
 
 #: templates/legal_notices.html:21
 msgid "Registered capital: "
@@ -688,7 +688,7 @@ msgid ""
 "of your data at the following address:"
 msgstr ""
 "En cohérence avec le RGPD, vous pouvez demander l'accès, la modification ou "
-"suppression de vos données personnelles avec cette adresse : "
+"suppression de vos données personnelles avec cette adresse :"
 
 #: templates/legal_notices.html:64
 msgid "Mediation"
@@ -771,7 +771,7 @@ msgstr "Paramétrez votre email..."
 
 #: templates/login.html:25
 msgid "Set your password..."
-msgstr "Écrire votre mot de passe"
+msgstr "Écrire votre mot de passe ..."
 
 #: templates/login.html:38
 msgid "I don't have an account yet, register"
@@ -874,7 +874,7 @@ msgstr "Choisir le moyen de paiement"
 
 #: templates/payment.html:16
 msgid "Amount to pay: "
-msgstr "Montant à payer :"
+msgstr "Montant à payer : "
 
 #: templates/payment.html:18
 msgid "Choose one of this payment methods:"
@@ -986,7 +986,7 @@ msgstr "Choisir le lieu et la date de récupération"
 
 #: templates/recovery_moment_place.html:29
 msgid "Place and Moment for Recovery"
-msgstr "Lieu et date de récupération"
+msgstr "Lieu et créneau de récupération"
 
 #: templates/recovery_moment_place.html:34
 msgid ""
@@ -1139,7 +1139,7 @@ msgid ""
 "payment method."
 msgstr ""
 "Une erreur s'est produite lors du traitement de votre paiement. Veuillez "
-"réessayer ou utiliser un autre mode de paiement.\""
+"réessayer ou utiliser un autre mode de paiement."
 
 #: templates/sale_confirmed.html:95
 msgid "Try again"
@@ -1159,14 +1159,14 @@ msgstr "Commande validé"
 
 #: templates/sale_confirmed.html:117
 msgid "Thank you for your order!"
-msgstr "Merci pour votre commande"
+msgstr "Merci pour votre commande !"
 
 #: templates/sale_confirmed.html:120
 msgid ""
 "All that's left to do is pick up your order at your chosen collection point :"
 msgstr ""
 "Il ne vous reste plus qu'à venir chercher votre commande au point de collecte de "
-"votre choix."
+"votre choix :"
 
 #: templates/sale_confirmed.html:124
 msgid "We have just send you an email with all the details."
@@ -1174,7 +1174,7 @@ msgstr "On vient de vous envoyer un mail avec les détails de la commande."
 
 #: templates/sale_confirmed.html:128
 msgid "Don't forget your payment method to pay your order."
-msgstr "N'oubliez pas votre moyen de paiment pour payer la commande."
+msgstr "N'oubliez pas votre moyen de paiement pour payer la commande."
 
 #: templates/sale_confirmed.html:134
 msgid "Return to Home"
@@ -1186,7 +1186,7 @@ msgstr "Vos Commandes"
 
 #: templates/shopping_cart.html:15
 msgid "Validate your cart and choose a moment to recover it"
-msgstr "Valider le panier et choisir le moment de récupération"
+msgstr "Valider le panier et choisir le créneau de récupération"
 
 #: templates/shopping_cart.html:16
 msgid "Command"
@@ -1214,7 +1214,7 @@ msgstr "TVA :"
 
 #: templates/shopping_cart.html:144
 msgid "Subtotal:"
-msgstr "Sous-total: "
+msgstr "Sous-total:"
 
 #: templates/shopping_cart.html:176
 msgid "You can leave a comment here"
@@ -1234,7 +1234,7 @@ msgstr "TVA"
 
 #: templates/shopping_cart.html:228
 msgid "Confirm and go pick your recovery place"
-msgstr "Confirmer et choisir le moment de récupération"
+msgstr "Confirmer et choisir le créneau de récupération"
 
 #: templates/shopping_cart.html:241
 msgid "Confirm Delete"
@@ -1244,7 +1244,7 @@ msgstr "Confirmer la suppression"
 msgid "You are about to delete your Shopping Cart, this procedure is irreversible."
 msgstr ""
 "Vous êtes sur le point de supprimer votre panier, cette procédure ne peut être "
-"annulée"
+"annulée."
 
 #: templates/shopping_cart.html:250
 msgid "Delete"
@@ -1288,3 +1288,6 @@ msgstr ""
 
 #~ msgid "Shopping Cart: "
 #~ msgstr "Panier : "
+
+#~ msgid "See moment for recovery"
+#~ msgstr "Créneaux de récupération"
