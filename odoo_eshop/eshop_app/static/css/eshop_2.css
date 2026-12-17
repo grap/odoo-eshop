@@ -154,6 +154,12 @@ body {
 }
 
 /* ======== CARTES ======== */
+/*Surcharge grid.scss pour écarter les cartes entre elles, verticalement*/
+/*(grid.scss le fait seulement horizontalement */
+.row > * {
+    padding-bottom: calc(var(--bs-gutter-x) * 1.0);
+}
+
 .card {
     border: none;
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
