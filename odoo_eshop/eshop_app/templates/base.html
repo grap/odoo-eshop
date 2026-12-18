@@ -53,7 +53,7 @@
 
         <!-- Logo -->
         <a class="navbar-brand" href="/">
-          <img src="{{ url_for('static', filename=company.eshop_image_128_local_path) }}" alt="Logo" width="30" height="30">
+          <img src="{{ url_for('static', filename=company._get_local_path('eshop_image_128')) }}" alt="Logo" width="30" height="30">
           <span class="d-none d-md-inline">{{ company.eshop_title }}</span>
         </a>
 
@@ -88,37 +88,40 @@
 
                 <!-- Always displayed -->
                 <li class="nav-item">
-                  <a class="nav-link" title="{{ _('See moment for recovery') }}" onclick="GoToThePage(this)" page_url="{{url_for('recovery_moment_place_public')}}">
-                    <i class="bi bi-shop-window"></i>
-                    <span class="d-none d-sm-inline">{{ _('See moment for recovery') }}</span>
+                  <a class="nav-link" title="{{ _('Recovery moments') }}" onclick="GoToThePage(this)" page_url="{{url_for('recovery_moment_place_public')}}">
+                    <i class="bi bi bi-calendar-date"></i>
+                    <span class="d-none d-sm-inline">{{ _('Recovery moments') }}</span>
                   </a>
                 </li>
             </ul>
 
             <!-- RIGHT BLOCK -->
             <ul class="navbar-nav flex-row align-items-center gap-2 mb-0 ms-auto">
-                <!-- Shopping Cart -->
                 {% if partner %}
+                    <!-- Customer Wallet -->
+                    {% if company.eshop_wallet_enabled %}
                 <li class="nav-item d-none d-sm-block">
                     <a class="nav-link" onclick="GoToThePage(this)" page_url="{{ url_for('account_wallet') }}">
                         <i class="bi bi-wallet2"></i>
-                        <span class="d-none d-sm-inline">{{ _('Wallet: ') }}</span>
+                        <span class="d-none d-sm-inline">{{ _('Wallet') }}</span>
                         <span id="nav_wallet_balance">{{ current_partner().customer_wallet_balance|to_currency }}</span>
                     </a>
                 </li>
+                    {% endif %}
+                <!-- Shopping Cart -->
                 <li class="nav-item">
                     {% if not sale_order %}
                         <i class="bi bi-basket2"></i>
-                        <span class="d-none d-sm-inline">{{ _('Shopping Cart: ') }}</span>
-                        <span id="nav_amount_total">
+                        <span class="d-none d-sm-inline">{{ _('Shopping Cart') }}</span>
+                        <span class="d-none d-sm-inline" id="nav_amount_total">
                             {{ _('0.00$') }}
                         </span>
                     {% else %}
                     <a class="nav-link" onclick="GoToThePage(this)" page_url="{{ url_for('shopping_cart') }}">
                         <i class="bi bi-basket2"></i>
-                        <span class="d-none d-sm-inline">{{ _('Shopping Cart: ') }}</span>
+                        <span class="d-none d-sm-inline">{{ _('Shopping Cart') }}</span>
 
-                        <span id="nav_amount_total">
+                        <span class="d-none d-sm-inline" id="nav_amount_total">
                             {% set amount = sale_order.amount_total if is_vat_included else sale_order.amount_untaxed %}
                             {{ amount|to_currency }}
                             {{ _('VAT. Incl.') if is_vat_included else _('VAT. Excl.') }}
@@ -152,10 +155,12 @@
                     <span class="d-none d-sm-inline">{{ partner.name }}</span>
                   </button>
                   <ul class="dropdown-menu dropdown-menu-end">
+                    {% if company.eshop_wallet_enabled %}
                     <span class="d-sm-none">
                         <li><a class="dropdown-item" onclick="GoToThePage(this)" page_url="{{url_for('account_wallet')}}"><i class="bi bi-wallet2"></i> {{ _('Wallet: ') }}<span id="nav_wallet_balance">{{ current_partner().customer_wallet_balance|to_currency }}</span></a></li>
                         <li><hr class="dropdown-divider"></li>
                     </span>
+                    {% endif %}
 
                     <li><a class="dropdown-item" onclick="GoToThePage(this)" page_url="{{url_for('account')}}">{{ _('Personnal Datas') }}</a></li>
                     <li><a class="dropdown-item" onclick="GoToThePage(this)" page_url="{{url_for('orders')}}">{{ _('Orders History') }}</a></li>
@@ -242,12 +247,6 @@
             </li>
 
           </ul>
-
-        <div class="justify-content-end d-none d-md-block">
-            <span class="nav-item">
-                {{_('We use <a href="https://luciole-vision.com/" target="_blank">Luciole : a Free font</a> designed to be accessible to the visually impaired.')}}
-            </span>
-        </div>
 
       </div>
 

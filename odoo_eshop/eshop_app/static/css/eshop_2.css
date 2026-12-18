@@ -154,6 +154,12 @@ body {
 }
 
 /* ======== CARTES ======== */
+/*Surcharge grid.scss pour écarter les cartes entre elles, verticalement*/
+/*(grid.scss le fait seulement horizontalement */
+.row > * {
+    padding-bottom: calc(var(--bs-gutter-x) * 1.0);
+}
+
 .card {
     border: none;
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
@@ -173,9 +179,11 @@ body {
     background-color: var(--secondary-color);
     color: var(--main-color);
     border-bottom: none;
-    padding: 1rem;
+    padding: 0.5em;
     border-top-left-radius: var(--card-radius);
     border-top-right-radius: var(--card-radius);
+    overflow: hidden;
+    height: 3.0em;
 }
 
 .card-header .orders-name {
@@ -543,6 +551,11 @@ label.required::after {
     padding-bottom: 3em;
 }
 
+.catalog-warning-text {
+    margin: 0px;
+    padding: 5px;
+}
+
 /* ======== ACCOUNT ======== */
 
 .account{
@@ -573,9 +586,6 @@ input.form-control.pe-5 {
 /* ======== PAIEMENT ======== */
 .card .fs-4 {
     font-size: 1.4rem !important;
-}
-.card h5 {
-    font-size: 1.1rem;
 }
 
 .confirmation-container {
@@ -626,4 +636,9 @@ input.form-control.pe-5 {
             width: 800px;
         }
     }
+}
+
+.html_tooltip {
+  position: relative;
+  z-index: 10;
 }

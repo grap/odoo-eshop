@@ -36,7 +36,7 @@
                 <th class="catalog-row-category" colspan="100%">
                     <h3>
                         <img class="img-medium-eshop-categ"
-                            src="{{ url_for('static', filename=category.image_512_local_path) }}"/>
+                            src="{{ url_for('static', filename=category._get_local_path('image_512')) }}"/>
                         {{ item['category_complete_name'] }}
                     </h3>
                 </th>
@@ -49,7 +49,7 @@
                 <!-- Image -->
                 <td class="td-product-image">
                     <a onclick="GoToThePage(this)" href="#" page_url="{{ url_for('product', product_id=product.id)}}">
-                        <img src="{{ url_for('static', filename=product.image_128_local_path) }}"
+                        <img src="{{ url_for('static', filename=product._get_local_path('image_128')) }}"
                         class="img-thumbnail rounded" alt="{{ product.name }}" loading="lazy"/>
                     </a>
                 </td>
@@ -59,7 +59,16 @@
                     <a onclick="GoToThePage(this)" href="#" page_url="{{ url_for('product', product_id=product.id)}}">
                         {% if not company.eshop_vat_included and product.default_code %}{{ product.default_code }} - {% endif %}{{ product.name }}
                     </a>
-                    <span class="cart-unit-price"><br/>{{ _('Unit price:') }}
+                    {% if product.eshop_warning_text %}
+                        <div class="container alert alert-warning alert-dismissible fade show catalog-warning-text" role="alert">
+                        <i class="bi bi-exclamation-circle"></i>
+                        {{product.eshop_warning_text}}
+                        </div>
+                    {%else %}
+                    <br/>
+                    {% endif %}
+
+                    <span class="cart-unit-price">{{ _('Unit price:') }}
                         {% if company.eshop_vat_included %}
                                 {{ item['list_price']|to_currency }}
                         {% else %}
@@ -72,7 +81,7 @@
                     {% for label_id in item['label_ids'] %}
                         {% set label = get_object('product.label', label_id) %}
                         <img class="img-small-label" data-bs-toggle="tooltip" title="{{label.name}}"
-                            src="{{ url_for('static', filename=label.image_128_local_path) }}" />
+                            src="{{ url_for('static', filename=label._get_local_path('image_128')) }}" />
                     {% endfor %}
                 </td>
 
@@ -81,7 +90,7 @@
                     <td>
                         {% for tax_id in item['tax_ids'] %}
                             {% set tax = get_object('account.tax', tax_id) %}
-                            {{ tax.description }}
+                            {{ tax.description or tax.name }}
                         {% endfor %}
                     </td>
                 {% endif %}
@@ -127,7 +136,7 @@
 
         <div class="card-header d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center gap-2">
-                <img src="{{ url_for('static', filename=product.image_128_local_path) }}"
+                <img src="{{ url_for('static', filename=product._get_local_path('image_128')) }}"
                      class="card-img-small rounded" alt="{{ product.name }}" loading="lazy"/>
                 <span>{{ item['name'] }}</span>
             </div>
@@ -135,7 +144,7 @@
                 {% for label_id in item['label_ids'] %}
                     {% set label = get_object('product.label', label_id) %}
                     <img class="card-img-small" title="{{label.name}}"
-                         src="{{ url_for('static', filename=label.image_128_local_path) }}"/>
+                         src="{{ url_for('static', filename=label._get_local_path('image_128')) }}"/>
                 {% endfor %}
             </div>
         </div>

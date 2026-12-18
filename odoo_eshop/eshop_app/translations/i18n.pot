@@ -8,14 +8,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-03-06 15:06+0100\n"
+"POT-Creation-Date: 2026-12-15 11:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.17.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: controllers/controller_account.py:54
 msgid "Password updated successfully."
@@ -25,25 +25,25 @@ msgstr ""
 msgid "Account Datas updated successfully."
 msgstr ""
 
-#: controllers/controller_account.py:188
+#: controllers/controller_account.py:190
 msgid "Login/password incorrects"
 msgstr ""
 
-#: controllers/controller_account.py:243
+#: controllers/controller_account.py:246
 #, python-format
 msgid ""
 "The '%(email)s' field is already used.Please ask your seller to fix the "
 "problem."
 msgstr ""
 
-#: controllers/controller_account.py:255
+#: controllers/controller_account.py:258
 #, python-format
 msgid ""
 "The '%(email)s' field is already associated to an active account. Please "
 "click 'Recover Password', if your forgot your credentials."
 msgstr ""
 
-#: controllers/controller_account.py:265
+#: controllers/controller_account.py:268
 #, python-format
 msgid ""
 "The '%(email)s' field is already associated to an account. Please finish "
@@ -51,88 +51,88 @@ msgid ""
 "by email."
 msgstr ""
 
-#: controllers/controller_account.py:276
+#: controllers/controller_account.py:279
 #, python-format
 msgid ""
 "The '%(email)s' field is already associated to an inactive account. "
 "Please ask your seller to activate your account."
 msgstr ""
 
-#: controllers/controller_account.py:330
+#: controllers/controller_account.py:333
 #, python-format
 msgid ""
 "The registration is complete. Please check your mail box '%(email)s' and "
 "click on the link you received to activate your account."
 msgstr ""
 
-#: controllers/controller_account.py:352
+#: controllers/controller_account.py:355
 msgid "The validation process failed."
 msgstr ""
 
-#: controllers/controller_account.py:356
+#: controllers/controller_account.py:359
 msgid "Your email was not found."
 msgstr ""
 
-#: controllers/controller_account.py:360
+#: controllers/controller_account.py:363
 msgid "Your account is already enabled."
 msgstr ""
 
-#: controllers/controller_account.py:366
+#: controllers/controller_account.py:369
 msgid ""
 "The validation process is over.\n"
 " You can now log in to begin to purchase."
 msgstr ""
 
-#: controllers/controller_account.py:375
+#: controllers/controller_account.py:378
 msgid ""
 "The validation process failed because your account is disabled. Please "
 "ask your seller to fix the problem."
 msgstr ""
 
-#: controllers/controller_account.py:396
+#: controllers/controller_account.py:399
 msgid "'Email' Field is required"
 msgstr ""
 
-#: controllers/controller_account.py:403
+#: controllers/controller_account.py:406
 msgid "There is a problem with your account. Please contact your seller."
 msgstr ""
 
-#: controllers/controller_account.py:409
+#: controllers/controller_account.py:412
 msgid ""
 " we sent an email to this mailbox, if this email was linked to an active "
 "account."
 msgstr ""
 
-#: controllers/controller_payment.py:59 controllers/controller_payment.py:127
-#: controllers/controller_payment.py:161
+#: controllers/controller_payment.py:64 controllers/controller_payment.py:135
+#: controllers/controller_payment.py:175
 msgid "Error while confirming your sale order."
 msgstr ""
 
-#: controllers/controller_payment.py:70
+#: controllers/controller_payment.py:75
 msgid "Error while confirming your payment."
 msgstr ""
 
-#: controllers/controller_sale_order.py:42
+#: controllers/controller_sale_order.py:43
 msgid "Your comment has been successfully updated."
 msgstr ""
 
-#: controllers/controller_sale_order.py:72
+#: controllers/controller_sale_order.py:73
 msgid "Your shopping cart has been successfully deleted."
 msgstr ""
 
-#: controllers/controller_sale_order.py:86
+#: controllers/controller_sale_order.py:87
 msgid "The Line has been successfully deleted."
 msgstr ""
 
-#: controllers/controller_sale_order.py:89
+#: controllers/controller_sale_order.py:90
 msgid "Your shopping cart has been deleted."
 msgstr ""
 
-#: controllers/controller_sale_order.py:153 templates/base.html:129
+#: controllers/controller_sale_order.py:115 templates/base.html:132
 msgid "You have not reached the ceiling : "
 msgstr ""
 
-#: controllers/controller_sale_order.py:177
+#: controllers/controller_sale_order.py:138
 msgid "The recovery moment is complete. Please try again."
 msgstr ""
 
@@ -158,71 +158,56 @@ msgstr ""
 msgid "Recovery Moment Unset"
 msgstr ""
 
-#: controllers/controller_technical.py:226
+#: controllers/controller_technical.py:228
 msgid "Monday"
 msgstr ""
 
-#: controllers/controller_technical.py:227
+#: controllers/controller_technical.py:229
 msgid "Tuesday"
 msgstr ""
 
-#: controllers/controller_technical.py:228
+#: controllers/controller_technical.py:230
 msgid "Wednesdsay"
 msgstr ""
 
-#: controllers/controller_technical.py:229
+#: controllers/controller_technical.py:231
 msgid "Thursday"
 msgstr ""
 
-#: controllers/controller_technical.py:230
+#: controllers/controller_technical.py:232
 msgid "Friday"
 msgstr ""
 
-#: controllers/controller_technical.py:231
+#: controllers/controller_technical.py:233
 msgid "Saturday"
 msgstr ""
 
-#: controllers/controller_technical.py:232
+#: controllers/controller_technical.py:234
 msgid "Sunday"
 msgstr ""
 
-#: models/res_partner.py:42
+#: models/res_partner.py:43
 msgid ""
 "The password should have 6 characters or more, and should contain at "
 "least one digits."
 msgstr ""
 
-#: models/res_partner.py:52
+#: models/res_partner.py:78
 #, python-format
-msgid "'%s' is not a valid First Name."
+msgid "'%(phone)s' is not a valid phone number. It contains caracters."
 msgstr ""
 
-#: models/res_partner.py:60
-#, python-format
-msgid "'%s' is not a valid Last Name."
-msgstr ""
-
-#: models/res_partner.py:68
-#, python-format
-msgid "'%s' is not a valid email."
-msgstr ""
-
-#: models/res_partner.py:77
-#, python-format
-msgid "'%(phone)s' is not a valid phone number.It contains caracters."
-msgstr ""
-
-#: models/res_partner.py:88
+#: models/res_partner.py:89
 #, python-format
 msgid "'%(phone)s' is not a valid phone number."
 msgstr ""
 
-#: models/sale_order.py:16
+#: models/sale_order.py:21
 #, python-format
 msgid "'%(qty)s' is not a valid quantity."
 msgstr ""
 
-#: models/sale_order.py:19
+#: models/sale_order.py:24
 msgid "You can not set a null Quantity."
 msgstr ""
 
@@ -264,7 +249,7 @@ msgstr ""
 msgid "Try to reload the page later."
 msgstr ""
 
-#: templates/account.html:12 templates/base.html:160
+#: templates/account.html:12 templates/base.html:165
 msgid "Personnal Datas"
 msgstr ""
 
@@ -303,7 +288,7 @@ msgstr ""
 msgid "Other Phone"
 msgstr ""
 
-#: templates/account.html:58 templates/product.html:143
+#: templates/account.html:58 templates/product.html:147
 #: templates/register.html:123
 msgid "Country"
 msgstr ""
@@ -390,80 +375,92 @@ msgid "Quick Purchase"
 msgstr ""
 
 #: templates/base.html:91 templates/base.html:93
-msgid "See moment for recovery"
+msgid "Recovery moments"
 msgstr ""
 
-#: templates/base.html:105 templates/base.html:156
-msgid "Wallet: "
+#: templates/base.html:106
+msgid "Wallet"
 msgstr ""
 
-#: templates/base.html:112 templates/base.html:119
-msgid "Shopping Cart: "
+#: templates/base.html:115 templates/base.html:122 templates/payment.html:6
+#: templates/payment_online.html:8 templates/recovery_moment_place.html:8
+#: templates/sale_confirmed.html:8 templates/shopping_cart.html:6
+msgid "Shopping Cart"
 msgstr ""
 
-#: templates/base.html:114
+#: templates/base.html:117
 msgid "0.00$"
 msgstr ""
 
-#: templates/base.html:124 templates/catalog_tree.html:65
-#: templates/product.html:75
+#: templates/base.html:127 templates/catalog_tree.html:64
+#: templates/product.html:81
 msgid "VAT. Incl."
 msgstr ""
 
-#: templates/base.html:124 templates/catalog_inline.html:66
-#: templates/catalog_tree.html:67 templates/product.html:77
+#: templates/base.html:127 templates/catalog_inline.html:75
+#: templates/catalog_tree.html:66 templates/product.html:83
 msgid "VAT. Excl."
 msgstr ""
 
-#: templates/base.html:128
+#: templates/base.html:131
 msgid "Minimum amount reached"
 msgstr ""
 
-#: templates/base.html:150
+#: templates/base.html:153
 msgid "Your Account"
 msgstr ""
 
-#: templates/base.html:161
+#: templates/base.html:160
+msgid "Wallet: "
+msgstr ""
+
+#: templates/base.html:166
 msgid "Orders History"
 msgstr ""
 
-#: templates/base.html:162
+#: templates/base.html:167
 msgid "Invoices History"
 msgstr ""
 
-#: templates/base.html:164
+#: templates/base.html:169
 msgid "Log Out"
 msgstr ""
 
-#: templates/base.html:174 templates/base.html:175
+#: templates/base.html:179 templates/base.html:180
 msgid "Register"
 msgstr ""
 
-#: templates/base.html:180 templates/base.html:181 templates/login.html:17
+#: templates/base.html:185 templates/base.html:186 templates/login.html:17
 #: templates/login.html:33
 msgid "Log In"
 msgstr ""
 
-#: templates/base.html:228
+#: templates/base.html:233
 msgid "Visit our Website"
 msgstr ""
 
-#: templates/base.html:229
+#: templates/base.html:234
 msgid "Web Site"
 msgstr ""
 
-#: templates/base.html:235
+#: templates/base.html:240
 msgid "Legal Notices"
 msgstr ""
 
-#: templates/base.html:240
+#: templates/base.html:245
 msgid "Contact"
 msgstr ""
 
-#: templates/base.html:248
-msgid ""
-"We use <a href=\"https://luciole-vision.com/\" target=\"_blank\">Luciole "
-": a Free font</a> designed to be accessible to the visually impaired."
+#: templates/cache.html:35
+msgid "Items"
+msgstr ""
+
+#: templates/cache.html:36
+msgid "Show"
+msgstr ""
+
+#: templates/cache.html:37
+msgid "Hide"
 msgstr ""
 
 #: templates/catalog_inline.html:11
@@ -486,28 +483,28 @@ msgstr ""
 msgid "Quantity"
 msgstr ""
 
-#: templates/catalog_inline.html:62 templates/shopping_cart.html:65
-#: templates/shopping_cart.html:132
+#: templates/catalog_inline.html:71 templates/shopping_cart.html:74
+#: templates/shopping_cart.html:141
 msgid "Unit price:"
 msgstr ""
 
-#: templates/catalog_inline.html:100
+#: templates/catalog_inline.html:109
 msgid "Min: "
 msgstr ""
 
-#: templates/catalog_inline.html:145
+#: templates/catalog_inline.html:154
 msgid "Quantity to order: "
 msgstr ""
 
-#: templates/catalog_inline.html:156
+#: templates/catalog_inline.html:165
 msgid "Unit Price"
 msgstr ""
 
-#: templates/catalog_inline.html:159
+#: templates/catalog_inline.html:168
 msgid "Minimal Quantity"
 msgstr ""
 
-#: templates/catalog_inline.html:173
+#: templates/catalog_inline.html:182
 msgid "Finish Order"
 msgstr ""
 
@@ -515,11 +512,11 @@ msgstr ""
 msgid "Catalog"
 msgstr ""
 
-#: templates/catalog_tree.html:36
+#: templates/catalog_tree.html:35
 msgid "Products"
 msgstr ""
 
-#: templates/catalog_tree.html:38
+#: templates/catalog_tree.html:37
 msgid "Categories"
 msgstr ""
 
@@ -555,18 +552,18 @@ msgstr ""
 msgid "Invoice Date"
 msgstr ""
 
-#: templates/invoices.html:25 templates/shopping_cart.html:187
+#: templates/invoices.html:25 templates/shopping_cart.html:196
 msgid "Untaxed Amount"
 msgstr ""
 
 #: templates/invoices.html:26 templates/invoices.html:72
 #: templates/orders.html:30 templates/orders.html:113
-#: templates/shopping_cart.html:195
+#: templates/shopping_cart.html:204
 msgid "Total"
 msgstr ""
 
 #: templates/invoices.html:27 templates/orders.html:31
-#: templates/product.html:150
+#: templates/product.html:154
 msgid "State"
 msgstr ""
 
@@ -687,23 +684,33 @@ msgid ""
 msgstr ""
 
 #: templates/legal_notices.html:74
-msgid "Credits & thanks"
+msgid "Accessibility"
 msgstr ""
 
 #: templates/legal_notices.html:76
+msgid ""
+"We use <a href=\"https://luciole-vision.com/\" target=\"_blank\">Luciole "
+": a Free font</a> designed to be accessible to the visually impaired."
+msgstr ""
+
+#: templates/legal_notices.html:81
+msgid "Credits & thanks"
+msgstr ""
+
+#: templates/legal_notices.html:83
 msgid ""
 "This website was developed by the IT team of <a target=\"_blank\" "
 "href=\"https://www.grap.coop/\">our democratic cooperative Grap</a>"
 msgstr ""
 
-#: templates/legal_notices.html:77
+#: templates/legal_notices.html:84
 msgid ""
 "Thanks to our fabulous colleagues from <a target=\"_blank\" "
 "href=\"https://labellebrulerie.fr/\">Label(le) Brûlerie</a> and their "
 "delicious coffee ☕💛"
 msgstr ""
 
-#: templates/legal_notices.html:78
+#: templates/legal_notices.html:85
 msgid ""
 "Thanks to all the Free Software communities of Flask, Jinja2, Bootstrap, "
 "Jquery and Odoo Community Association of course ✊"
@@ -805,12 +812,6 @@ msgstr ""
 msgid "Send Reset Link"
 msgstr ""
 
-#: templates/payment.html:6 templates/payment_online.html:8
-#: templates/recovery_moment_place.html:8 templates/sale_confirmed.html:8
-#: templates/shopping_cart.html:6
-msgid "Shopping Cart"
-msgstr ""
-
 #: templates/payment.html:7 templates/payment_online.html:9
 #: templates/recovery_moment_place.html:9 templates/sale_confirmed.html:9
 #: templates/shopping_cart.html:7
@@ -882,47 +883,47 @@ msgid ""
 "payment."
 msgstr ""
 
-#: templates/product.html:111 templates/product.html:115
+#: templates/product.html:117 templates/product.html:121
 msgid "Add to Shopping Cart"
 msgstr ""
 
-#: templates/product.html:116
+#: templates/product.html:122
 msgid "Create an account or Log In"
 msgstr ""
 
-#: templates/product.html:128
+#: templates/product.html:132
 msgid "Minimum Quantity"
 msgstr ""
 
-#: templates/product.html:133
+#: templates/product.html:137
 msgid "Rounding Quantity"
 msgstr ""
 
-#: templates/product.html:139
+#: templates/product.html:143
 msgid "Product origin"
 msgstr ""
 
-#: templates/product.html:157
+#: templates/product.html:161
 msgid "Department"
 msgstr ""
 
-#: templates/product.html:168
+#: templates/product.html:172
 msgid "Origin Description"
 msgstr ""
 
-#: templates/product.html:174
+#: templates/product.html:178
 msgid "Maker Description"
 msgstr ""
 
-#: templates/product.html:189
+#: templates/product.html:193
 msgid "Description"
 msgstr ""
 
-#: templates/product.html:213
+#: templates/product.html:217
 msgid "Previous Product"
 msgstr ""
 
-#: templates/product.html:231
+#: templates/product.html:235
 msgid "Next Product"
 msgstr ""
 
@@ -966,11 +967,11 @@ msgid ""
 "irreversible."
 msgstr ""
 
-#: templates/recovery_moment_place.html:113 templates/shopping_cart.html:237
+#: templates/recovery_moment_place.html:113 templates/shopping_cart.html:246
 msgid "Do you want to proceed?"
 msgstr ""
 
-#: templates/recovery_moment_place.html:116 templates/shopping_cart.html:240
+#: templates/recovery_moment_place.html:116 templates/shopping_cart.html:249
 msgid "Cancel"
 msgstr ""
 
@@ -1142,53 +1143,53 @@ msgstr ""
 msgid "Subtotal VAT Excl."
 msgstr ""
 
-#: templates/shopping_cart.html:96 templates/shopping_cart.html:153
+#: templates/shopping_cart.html:105 templates/shopping_cart.html:162
 msgid "Remove"
 msgstr ""
 
-#: templates/shopping_cart.html:128
+#: templates/shopping_cart.html:137
 msgid "VAT:"
 msgstr ""
 
-#: templates/shopping_cart.html:135
+#: templates/shopping_cart.html:144
 msgid "Subtotal:"
 msgstr ""
 
-#: templates/shopping_cart.html:167
+#: templates/shopping_cart.html:176
 msgid "You can leave a comment here"
 msgstr ""
 
-#: templates/shopping_cart.html:171
+#: templates/shopping_cart.html:180
 msgid "Write a comment..."
 msgstr ""
 
-#: templates/shopping_cart.html:182
+#: templates/shopping_cart.html:191
 msgid "+ Shipping cost"
 msgstr ""
 
-#: templates/shopping_cart.html:191
+#: templates/shopping_cart.html:200
 msgid "Taxes"
 msgstr ""
 
-#: templates/shopping_cart.html:219
+#: templates/shopping_cart.html:228
 msgid "Confirm and go pick your recovery place"
 msgstr ""
 
-#: templates/shopping_cart.html:232
+#: templates/shopping_cart.html:241
 msgid "Confirm Delete"
 msgstr ""
 
-#: templates/shopping_cart.html:236
+#: templates/shopping_cart.html:245
 msgid ""
 "You are about to delete your Shopping Cart, this procedure is "
 "irreversible."
 msgstr ""
 
-#: templates/shopping_cart.html:241
+#: templates/shopping_cart.html:250
 msgid "Delete"
 msgstr ""
 
-#: tools/auth.py:23 tools/auth.py:46
+#: tools/auth.py:24 tools/auth.py:47 tools/auth.py:73
 msgid ""
 "Distant Service Unavailable. If you had a pending purchase, you have not "
 "lost your Shopping Cart. Thank you connect again in a while."

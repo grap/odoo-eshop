@@ -50,7 +50,7 @@ def check_first_name(txt_name):
     error_message = False
     txt_name = txt_name.strip()
     if not txt_name:
-        error_message = _("'%s' is not a valid First Name." % txt_name)
+        error_message = _(f"'{txt_name}' is not a valid First Name.")
     return txt_name, error_message
 
 
@@ -58,7 +58,7 @@ def check_last_name(txt_name):
     error_message = False
     txt_name = txt_name.strip()
     if not txt_name:
-        error_message = _("'%s' is not a valid Last Name." % txt_name)
+        error_message = _(f"'{txt_name}' is not a valid Last Name.")
     return txt_name, error_message
 
 
@@ -66,7 +66,7 @@ def check_email(txt_email):
     txt_email = txt_email.strip()
     error_message = False
     if not re.search(_RE_EMAIL, txt_email):
-        error_message = _("'%s' is not a valid email." % txt_email)
+        error_message = _(f"'{txt_email}' is not a valid email.")
     return txt_email, error_message
 
 
@@ -75,7 +75,7 @@ def check_phone(txt_phone):
     error_message = False
     if re.search("[a-zA-Z]+", txt_phone):
         error_message = _(
-            "'%(phone)s' is not a valid phone number." "It contains caracters.",
+            "'%(phone)s' is not a valid phone number. It contains caracters.",
             phone=txt_phone,
         )
         return txt_phone, error_message
@@ -87,5 +87,5 @@ def check_phone(txt_phone):
         )
     except phonenumbers.phonenumberutil.NumberParseException:
         error_message = _("'%(phone)s' is not a valid phone number.", phone=txt_phone)
-    finally:
-        return txt_phone, error_message
+
+    return txt_phone, error_message

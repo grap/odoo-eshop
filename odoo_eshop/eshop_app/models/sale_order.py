@@ -2,8 +2,8 @@ from flask_babel import gettext as _
 
 from ..models.models import (
     execute_odoo_command,
-    get_odoo_uncached_object,
     get_odoo_object,
+    get_odoo_uncached_object,
 )
 from .res_company import get_current_company
 from .res_partner import get_current_partner_id
@@ -12,13 +12,14 @@ from .tools import currency
 
 # Tools Function
 def sanitize_qty(quantity, allow_null):
-    try:
-        quantity = float(quantity.replace(",", ".").strip())
-    except ValueError:
-        return {
-            "state": "danger",
-            "message": _("'%(qty)s' is not a valid quantity.", qty=quantity),
-        }
+    if type(quantity) is str:
+        try:
+            quantity = float(quantity.replace(",", ".").strip())
+        except ValueError:
+            return {
+                "state": "danger",
+                "message": _("'%(qty)s' is not a valid quantity.", qty=quantity),
+            }
     if not allow_null and quantity == 0:
         return {"state": "danger", "message": _("You can not set a null Quantity.")}
     return {
@@ -31,11 +32,13 @@ def sanitize_qty(quantity, allow_null):
 # I/O Odoo - Sale Order
 # ############################################################################
 def get_current_sale_order():
-    res = get_odoo_uncached_object("sale.order", get_current_partner_id())
-    if res:
-        return res[0]
-    else:
+    current_partner_id = get_current_partner_id()
+    if not current_partner_id:
         return False
+    res = get_odoo_uncached_object("sale.order", get_current_partner_id())
+    if not res:
+        return False
+    return res[0]
 
 
 def get_current_sale_order_lines(order):

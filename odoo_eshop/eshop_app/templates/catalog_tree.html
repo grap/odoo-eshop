@@ -26,10 +26,10 @@
     {% for category_id in category_ids %}
         {% set category = get_object('eshop.category', category_id, force_reload=True) %}
         {% if category.available_product_qty != 0 or category.child_qty != 0  %}
-        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-2">
+        <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3">
             <div class="card">
                 <h5 class="card-header">{{ category.name }}</h5>
-                <img src="{{ url_for('static', filename=category.image_512_local_path) }}" class="card-img-top" alt="..."/>
+                <img src="{{ url_for('static', filename=category._get_local_path('image_512')) }}" class="card-img-top"/>
                 <div class="card-body">
                     <a class="card-text stretched-link" href="{{ url_for('catalog_tree', category_id=category.id)}}">
                         {% if category.type == 'normal' %}
@@ -54,20 +54,28 @@
         {% set product = get_object('product.product', product_id) %}
         {% set uom = get_object('uom.uom', product.uom_id) %}
 
-    <div class="col-xs-12 col-sm-6 col-md-4 col-lg-2">
+    <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3">
         <div class="card">
-            <h5 class="card-header">{{ product.name }}</h5>
-            <img src="{{ url_for('static', filename=product.image_512_local_path) }}" class="card-img-top" alt="..."/>
+            <h5 class="card-header">
+                {{ product.name }}
+            </h5>
+            <img src="{{ url_for('static', filename=product._get_local_path('image_512')) }}" class="card-img-top"/>
             <div class="card-body">
                 <a class="card-text stretched-link" href="{{ url_for('product', product_id=product.id)}}">
-                <p>
+                    <p>
                     {% if company.eshop_vat_included %}
                         {{ product.list_price|to_currency }} {{_('VAT. Incl.')}} / {{ uom.eshop_description }}
                     {% else %}
                         {{ product.list_price_vat_excl|to_currency }} {{_('VAT. Excl.')}} / {{ uom.eshop_description }}
 
                     {% endif %}
-                </p>
+                    {% if product.eshop_warning_text %}
+                        <span class="html_tooltip">
+                            <i class="bi bi-exclamation-circle" title="{{product.eshop_warning_text}}"></i>
+                        </span>
+                    {% endif %}
+
+                    </p>
                 </a>
             </div>
         </div>

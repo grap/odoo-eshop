@@ -1,27 +1,25 @@
-from flask import flash, render_template, request, redirect
+import requests
+from flask import flash, render_template
 from flask_babel import gettext as _
 
 from ..application import app
 from ..models.models import execute_odoo_command
-from ..models.res_company import get_current_company
+from ..models.payment_transaction import (
+    get_transaction,
+    get_transaction_status,
+)
 from ..models.res_partner import (
     get_current_partner,
-    get_current_partner_id,
     get_current_partner_address_check,
+    get_current_partner_id,
 )
 from ..models.sale_order import (
     get_current_sale_order,
     get_sale_order,
 )
-from ..models.payment_transaction import (
-    get_transaction,
-    get_transaction_status,
-)
 from ..tools.auth import requires_auth
-from ..tools.web import redirect_url_for
 from ..tools.config import conf
-
-import requests
+from ..tools.web import redirect_url_for
 
 
 # ############################################################################
@@ -139,7 +137,7 @@ def payment_validation_online_status(sale_id, transaction_id):
 
         # Handle creation of Invoice
         if sale_order.invoice_status != "invoiced":
-            invoice_id = execute_odoo_command(
+            execute_odoo_command(
                 "sale.order",
                 "eshop_invoice_online_payment",
                 sale_order.id,

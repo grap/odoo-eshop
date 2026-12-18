@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block container %}
+
+<!-- Javascript -->
+<script>
+function show(model_name) {
+    $("#btn-show-" + model_name).addClass('d-none');
+    $("#header-" + model_name).removeClass('d-none');
+    $("#body-" + model_name).removeClass('d-none');
+    $("#btn-hide-" + model_name).removeClass('d-none');
+
+}
+function hide(model_name) {
+    $("#btn-hide-" + model_name).addClass('d-none');
+    $("#header-" + model_name).addClass('d-none');
+    $("#body-" + model_name).addClass('d-none');
+    $("#btn-show-" + model_name).removeClass('d-none');
+
+
+}
+
+</script>
+
+<div class="container py-5">
+    {% for model_name in all_structure %}
+        {% set structure = all_structure[model_name] %}
+        {% set data_list = all_data[model_name] %}
+        {% set model_name_dashed = model_name.replace('.', '-') %}
+
+        <table class="table table-bordered align-middle table-striped-columns shadow-sm eshop_table_float_thead">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col" colspan="{{structure|length}}">
+                        {{model_name}} ({{data_list|length}} {{_('Items')}})
+                        <a id="btn-show-{{model_name_dashed}}" onclick="show('{{model_name_dashed}}')" href="#">{{_('Show')}}</a>
+                        <a id="btn-hide-{{model_name_dashed}}" class="d-none" onclick="hide('{{model_name_dashed}}')" href="#">{{_('Hide')}}</a>
+                    </th>
+                </tr>
+                <tr id="header-{{model_name_dashed}}" class="d-none">
+                {% for column in structure %}
+                    <th scope="col">{{column}}</th>
+                {% endfor %}
+                </tr>
+            </thead>
+            <tbody id="body-{{model_name_dashed}}" class="table-light d-none">
+                {% for row_id in data_list %}
+                    {% set row_data = data_list[row_id] %}
+
+                <tr>
+                    {% for column in structure %}
+                    <td>
+                        {% if row_data[column] %}
+                        {{row_data[column]}}
+                        {% endif %}
+
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endfor %}
+
+
+</div>
+{% endblock %}

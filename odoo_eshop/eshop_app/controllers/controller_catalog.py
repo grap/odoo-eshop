@@ -3,7 +3,7 @@ from flask import flash, jsonify, render_template, request
 from ..application import app
 from ..models.models import execute_odoo_command, get_odoo_object
 from ..models.res_partner import get_current_partner_id
-from ..models.sale_order import set_quantity, get_current_sale_order
+from ..models.sale_order import get_current_sale_order, set_quantity
 from ..tools.auth import requires_auth
 from ..tools.web import redirect_url_for
 
@@ -113,9 +113,9 @@ def product(product_id):
 # Call by JS AJAX adjustQty
 @app.route("/product_adjust_qty", methods=["POST"])
 def product_adjust_qty():
-    res = set_quantity(
-        int(request.form["product_id"]), request.form["new_quantity"], True, "set"
-    )
+    product_id = int(request.form["product_id"])
+    new_quantity = request.form["new_quantity"]
+    res = set_quantity(product_id, new_quantity, True, "set")
     # Handling AJAX call
     if request.headers.get("X-Requested-With") == "XMLHttpRequest":
         return jsonify(result=res)
@@ -128,8 +128,7 @@ def product_adjust_qty():
 @app.route("/product_add_new/<int:product_id>", methods=["POST"])
 def product_add_new(product_id):
     product = get_odoo_object("product.product", product_id)
-    qty = str(product.eshop_minimum_qty or 1)
-    # todo : deprecated code that handle qty as string ?
-    res = set_quantity(int(product_id), qty, True, "add")
+    qty = product.eshop_minimum_qty or 1
+    res = set_quantity(product.id, qty, True, "add")
     flash(res["message"], res["state"])
     return redirect_url_for("product", product_id=product_id)

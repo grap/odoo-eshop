@@ -6,7 +6,7 @@ from flask import flash, render_template
 from flask_babel import gettext as _
 
 from ..application import app
-from ..models.models import execute_odoo_command, get_odoo_object, _Memoize
+from ..models.models import _Memoize, execute_odoo_command, get_odoo_object
 from ..models.res_company import get_current_company
 from ..models.res_partner import get_current_partner, get_current_partner_id
 from ..models.sale_order import get_current_sale_order
@@ -206,10 +206,10 @@ def surcharge_to_string(value):
         return ""
     elif value > 0:
         # Display a Surcharge
-        return "(+%s%%)" % float_to_string(value)
+        return f"(+{float_to_string(value)}%)"
     else:
         # Display a discount
-        return "(-%s%%)" % float_to_string(value)
+        return f"(-{float_to_string(value)}%)"
 
 
 @app.template_filter("function_to_eval")
@@ -217,7 +217,6 @@ def function_to_eval(arg):
     return arg
 
 
-# todo : pattern should be dependant of odoo params ?
 @app.template_filter("str_to_datetime")
 def str_to_datetime(arg):
     return datetime.strptime(arg, "%Y-%m-%d %H:%M:%S")
@@ -259,7 +258,7 @@ def empty_if_null(value):
 @app.template_filter("tax_description_per_line")
 def tax_description_per_line(line):
     taxes = [get_odoo_object("account.tax", x) for x in line.tax_ids]
-    return ", ".join([x.description for x in taxes])
+    return ", ".join([x.description or x.name for x in taxes])
 
 
 @app.template_filter("html_fix_image_url")
